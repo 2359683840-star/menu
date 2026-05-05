@@ -96,7 +96,12 @@ class OrderHandler(SimpleHTTPRequestHandler):
             body = self.rfile.read(content_len)
             order_data = json.loads(body)
 
+            print(f'[收到订单] {json.dumps(order_data, ensure_ascii=False)}')
+            print(f'[Webhook URL] {WEBHOOK_URL[:60]}...')
+
             result = send_to_feishu(order_data)
+
+            print(f'[飞书响应] {json.dumps(result, ensure_ascii=False)}')
 
             if result.get('code') == 0:
                 self.send_response(200)
